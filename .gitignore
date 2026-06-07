@@ -8,3 +8,19 @@
 *.npy
 .DS_Store
 
+
+# === 重現專案：排除大型檔案，避免誤上傳 ===
+Datasets/
+experiments/
+results/
+*.state
+*.log
+nohup.out
+*.nsys-rep
+*.sqlite
+
+# 建置產物
+.eggs/
+*.egg-info/
+tb_logger/
+__pycache__/
