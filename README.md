@@ -92,5 +92,5 @@ CBSD68 σ=25：本次 **31.61** vs 論文 **31.79**（-0.18 dB）。主因：
 
 ### 訓練穩定性事件（Discussion 素材）
 - 多次 `libtorch_cpu.so` **SIGSEGV** → 以 bash 外層 while 迴圈自動續訓（`train_auto_resume*.sh`）解決。
-- 初版 lr 3e-4 在 iter 27000 **數值發散**（loss 凍結→nan）。根因為有效 batch 縮小 16× 未縮放 LR；
+- 初版 lr 3e-4 在 iter 27000 **數值發散**（loss 凍結→nan）。因為有效 batch 縮小 16× 未縮放 LR；
   改 lr 1e-4 + 關 mixup 後，從 `net_g_24000`（發散前最佳）暖啟動，穩定收斂至 31.61 dB。
